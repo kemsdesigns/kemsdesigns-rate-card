@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rate Card — @kemsdesigns</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0f0f0f;
+    --bg2: #161616;
+    --bg3: #1c1c1c;
+    --pink: #f472b6;
+    --pink-glow: rgba(244, 114, 182, 0.12);
+    --pink-border: rgba(244, 114, 182, 0.28);
+    --white: #ffffff;
+    --grey: #a1a1aa;
+    --border: rgba(255,255,255,0.07);
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    top: -200px;
+    right: -200px;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(244,114,182,0.07) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 72px 44px 88px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER */
+  .header { margin-bottom: 64px; }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 44px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-flower { font-size: 24px; }
+
+  .logo-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .pill-badge {
+    background: var(--pink-glow);
+    border: 1px solid var(--pink-border);
+    color: var(--pink);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 999px;
+  }
+
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(42px, 9vw, 72px);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    color: var(--white);
+    margin-bottom: 20px;
+  }
+
+  .hero-title .pink { color: var(--pink); }
+
+  .hero-sub {
+    font-size: 14px;
+    color: var(--grey);
+    line-height: 1.7;
+    max-width: 420px;
+  }
+
+  /* SECTION LABEL */
+  .sec {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .sec-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--grey);
+    white-space: nowrap;
+  }
+
+  .sec-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* STATS */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    margin-bottom: 56px;
+  }
+
+  .stat {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 22px 18px;
+    border-radius: 12px;
+    transition: border-color 0.2s;
+  }
+
+  .stat:hover { border-color: var(--pink-border); }
+
+  .stat-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-value.pink { color: var(--pink); }
+  .stat-label { font-size: 10px; color: var(--grey); line-height: 1.4; }
+
+  /* PACKAGES */
+  .packages {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: 56px;
+  }
+
+  .package {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 32px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 32px;
+    transition: border-color 0.2s, background 0.2s;
+    position: relative;
+  }
+
+  .package:hover {
+    background: var(--bg3);
+    border-color: var(--pink-border);
+  }
+
+  .package.featured {
+    border-color: var(--pink-border);
+    background: linear-gradient(135deg, #1b0d15 0%, #161616 55%);
+  }
+
+  .featured-tag {
+    position: absolute;
+    top: -1px;
+    right: 28px;
+    background: var(--pink);
+    color: #fff;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 0 0 8px 8px;
+  }
+
+  .pkg-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .pkg-desc {
+    font-size: 12px;
+    color: var(--grey);
+    line-height: 1.65;
+    margin-bottom: 14px;
+    max-width: 420px;
+  }
+
+  .pkg-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .tag {
+    font-size: 10px;
+    color: var(--grey);
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  .package.featured .tag {
+    border-color: var(--pink-border);
+    color: var(--pink);
+  }
+
+  .pkg-price { text-align: right; flex-shrink: 0; }
+
+  .price-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .package.featured .price-num { color: var(--pink); }
+
+  .price-sub { font-size: 10px; color: var(--grey); margin-top: 4px; }
+
+  /* ADDONS */
+  .addons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-bottom: 56px;
+  }
+
+  .addon {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    transition: border-color 0.2s;
+  }
+
+  .addon:hover { border-color: var(--pink-border); }
+
+  .addon-name { font-size: 13px; font-weight: 500; color: var(--white); margin-bottom: 3px; }
+  .addon-note { font-size: 10px; color: var(--grey); }
+
+  .addon-price {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--pink);
+    flex-shrink: 0;
+  }
+
+  /* WHY */
+  .reasons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    margin-bottom: 56px;
+  }
+
+  .reason {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    transition: border-color 0.2s;
+  }
+
+  .reason:hover { border-color: var(--pink-border); }
+
+  .reason-icon { font-size: 22px; margin-bottom: 14px; }
+
+  .reason-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .reason-desc { font-size: 11px; color: var(--grey); line-height: 1.7; }
+
+  /* TERMS */
+  .terms {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 32px;
+    margin-bottom: 56px;
+  }
+
+  .terms-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 40px;
+    margin-top: 20px;
+  }
+
+  .term-item { display: flex; gap: 10px; align-items: start; }
+
+  .term-dot {
+    width: 5px;
+    height: 5px;
+    background: var(--pink);
+    border-radius: 50%;
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+
+  .term-text { font-size: 12px; color: var(--grey); line-height: 1.6; }
+
+  /* FOOTER */
+  .footer {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+    gap: 24px;
+  }
+
+  .contact-label {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-bottom: 16px;
+  }
+
+  .contact-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--white);
+    transition: color 0.2s;
+  }
+
+  .contact-item:hover { color: var(--pink); }
+
+  .ci-pill {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--grey);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 999px;
+    width: 74px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .ci-value { font-size: 13px; }
+
+  .validity { font-size: 10px; color: var(--grey); text-align: right; line-height: 1.7; }
+
+  /* FADE IN */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .page > * { animation: fadeUp 0.5s cubic-bezier(0.22,1,0.36,1) both; }
+  .page > *:nth-child(1) { animation-delay: 0.04s; }
+  .page > *:nth-child(2) { animation-delay: 0.10s; }
+  .page > *:nth-child(3) { animation-delay: 0.16s; }
+  .page > *:nth-child(4) { animation-delay: 0.22s; }
+  .page > *:nth-child(5) { animation-delay: 0.28s; }
+  .page > *:nth-child(6) { animation-delay: 0.34s; }
+  .page > *:nth-child(7) { animation-delay: 0.40s; }
+  .page > *:nth-child(8) { animation-delay: 0.46s; }
+  .page > *:nth-child(9) { animation-delay: 0.52s; }
+  .page > *:nth-child(10) { animation-delay: 0.58s; }
+  .page > *:nth-child(11) { animation-delay: 0.64s; }
+
+  @media (max-width: 600px) {
+    .page { padding: 40px 20px 60px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .addons { grid-template-columns: 1fr; }
+    .reasons { grid-template-columns: 1fr; }
+    .terms-grid { grid-template-columns: 1fr; }
+    .footer { grid-template-columns: 1fr; }
+    .validity { text-align: left; }
+    .package { grid-template-columns: 1fr; }
+    .price-sub { text-align: left; }
+    .hero-title { font-size: 38px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="header-top">
+      <div class="logo">
+        <span class="logo-flower">🌸</span>
+        <span class="logo-name">kemsdesigns</span>
+      </div>
+
+    </div>
+    <div class="hero-title">Let's work<br><span class="pink">together.</span></div>
+    <div class="hero-sub">Product designer and builder creating content for designers, founders, and people who ship. Based in Nigeria, building in public on X.</div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-value">15.8K</div>
+      <div class="stat-label">Followers on X</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">985</div>
+      <div class="stat-label">Verified followers</div>
+    </div>
+  </div>
+
+  <div class="sec"><span class="sec-title">Packages</span><div class="sec-line"></div></div>
+  <div class="packages">
+    <div class="package">
+      <div>
+        <div class="pkg-name">QRT Only</div>
+        <div class="pkg-desc">A quote-repost of your brand's post with authentic commentary that sparks engagement from my audience.</div>
+        <div class="pkg-tags">
+          <span class="tag">1 QRT</span>
+          <span class="tag">Authentic commentary</span>
+          <span class="tag">Audience engagement</span>
+        </div>
+      </div>
+      <div class="pkg-price">
+        <div class="price-num">$100</div>
+        <div class="price-sub">USD flat</div>
+      </div>
+    </div>
+
+    <div class="package">
+      <div>
+        <div class="pkg-name">Thread Only</div>
+        <div class="pkg-desc">A 5 to 8 tweet deep dive into your product, written from a designer and builder POV that resonates with a technical, high-intent audience.</div>
+        <div class="pkg-tags">
+          <span class="tag">5-8 tweets</span>
+          <span class="tag">Product walkthrough</span>
+          <span class="tag">Copywriting</span>
+        </div>
+      </div>
+      <div class="pkg-price">
+        <div class="price-num">$200</div>
+        <div class="price-sub">USD flat</div>
+      </div>
+    </div>
+
+    <div class="package featured">
+      <div class="featured-tag">Most popular</div>
+      <div>
+        <div class="pkg-name">Thread + QRT Bundle</div>
+        <div class="pkg-desc">Full package: a comprehensive thread with screen recording demo, plus a QRT of your launch post with personal commentary. Best for product launches.</div>
+        <div class="pkg-tags">
+          <span class="tag">5-8 tweet thread</span>
+          <span class="tag">Screen recording</span>
+          <span class="tag">QRT on launch</span>
+          <span class="tag">1 revision round</span>
+        </div>
+      </div>
+      <div class="pkg-price">
+        <div class="price-num">$350</div>
+        <div class="price-sub">USD flat</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec"><span class="sec-title">Add-ons</span><div class="sec-line"></div></div>
+  <div class="addons">
+    <div class="addon">
+      <div>
+        <div class="addon-name">Usage Rights Extension</div>
+        <div class="addon-note">Repurpose content beyond 30 days</div>
+      </div>
+      <div class="addon-price">+20%</div>
+    </div>
+    <div class="addon">
+      <div>
+        <div class="addon-name">Rush Delivery</div>
+        <div class="addon-note">Turnaround under 48 hours</div>
+      </div>
+      <div class="addon-price">+$50</div>
+    </div>
+    <div class="addon">
+      <div>
+        <div class="addon-name">Extra Revision Round</div>
+        <div class="addon-note">Beyond the 1 included revision</div>
+      </div>
+      <div class="addon-price">+$30</div>
+    </div>
+    <div class="addon">
+      <div>
+        <div class="addon-name">Pinned Post (7 days)</div>
+        <div class="addon-note">Pin sponsored content to profile</div>
+      </div>
+      <div class="addon-price">+$40</div>
+    </div>
+  </div>
+
+  <div class="sec"><span class="sec-title">Why work with me</span><div class="sec-line"></div></div>
+  <div class="reasons">
+    <div class="reason">
+      <div class="reason-icon">⚡</div>
+      <div class="reason-title">Niche audience</div>
+      <div class="reason-desc">Designers, developers, and founders who build. High intent, high signal. They act on recommendations.</div>
+    </div>
+    <div class="reason">
+      <div class="reason-icon">🛠️</div>
+      <div class="reason-title">I actually build</div>
+      <div class="reason-desc">Product designer who ships AI tools and real products. I speak your users' language, not just about them.</div>
+    </div>
+  </div>
+
+  <div class="sec"><span class="sec-title">Terms</span><div class="sec-line"></div></div>
+  <div class="terms">
+    <div class="terms-grid">
+      <div class="term-item"><div class="term-dot"></div><div class="term-text">50% deposit required before work begins</div></div>
+      <div class="term-item"><div class="term-dot"></div><div class="term-text">1 round of revisions included per package</div></div>
+      <div class="term-item"><div class="term-dot"></div><div class="term-text">Draft delivered 5 to 7 business days after brief</div></div>
+      <div class="term-item"><div class="term-dot"></div><div class="term-text">Content clearly disclosed as paid partnership</div></div>
+      <div class="term-item"><div class="term-dot"></div><div class="term-text">Final balance due before post goes live</div></div>
+      <div class="term-item"><div class="term-dot"></div><div class="term-text">Rates in USD. NGN equivalent available on request</div></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div>
+      <div class="contact-label">Get in touch</div>
+      <div class="contact-list">
+        <a class="contact-item" href="mailto:estheromosehin05@gmail.com">
+          <span class="ci-pill">Email</span>
+          <span class="ci-value">estheromosehin05@gmail.com</span>
+        </a>
+        <a class="contact-item" href="https://twitter.com/kemsdesigns">
+          <span class="ci-pill">X</span>
+          <span class="ci-value">@kemsdesigns</span>
+        </a>
+        <a class="contact-item" href="https://wa.me/2348103035840">
+          <span class="ci-pill">WhatsApp</span>
+          <span class="ci-value">+234 810 303 5840</span>
+        </a>
+      </div>
+    </div>
+    <div class="validity">
+      Rates valid through Q3 2025<br>
+      Subject to availability
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
